@@ -1,10 +1,116 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <title>https://nav-ai.luomor.com/photo/</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3157d5">
+    <meta name="description" content="正在前往列表首页。">
     <link rel="canonical" href="https://nav-ai.luomor.com/photo/">
+    <meta property="og:title" content="正在跳转 · 烙馍网">
+    <meta property="og:description" content="正在前往列表首页。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nav-ai.luomor.com/photo/">
+    <title>正在跳转 · 烙馍网</title>
+    <link rel="shortcut icon" href="/assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem('nav-ai-theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/nav-ai.css">
+    <script src="/assets/js/site.js" defer></script>
     <meta name="robots" content="noindex">
-    <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0; url=https://nav-ai.luomor.com/photo/">
-  </head>
+    <meta http-equiv="refresh" content="0; url=/photo/">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JET1FJ65"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-87JET1FJ65');
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement('script');
+            hm.src = 'https://hm.baidu.com/hm.js?c8281d72e36e9ac47796d3d2d3c0166c';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body class="bg-canvas font-sans text-ink antialiased dark:bg-night dark:text-slate-100">
+    <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0 dark:bg-sun dark:text-ink">跳到正文</a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-canvas/90 backdrop-blur-xl dark:border-white/10 dark:bg-night/90">
+        <div class="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+            <a href="/" class="flex items-center gap-3" aria-label="烙馍网 AI 工具导航首页">
+                <span class="grid size-10 place-items-center rounded-xl bg-brand text-white shadow-lg shadow-brand/20">
+                    <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/images/icons.svg#icon-spark"/></svg>
+                </span>
+                <span><span class="block text-lg font-black tracking-tight">烙馍网</span><span class="block text-xs text-slate-500 dark:text-slate-400">AI 工具导航</span></span>
+            </a>
+            <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="主导航">
+                <a href="/#directory" class="transition-colors hover:text-brand dark:hover:text-blue-300 ">发现工具</a>
+                <a href="/news/" class="transition-colors hover:text-brand dark:hover:text-blue-300 ">AI 日报</a>
+                <a href="/photo/" class="transition-colors hover:text-brand dark:hover:text-blue-300 text-brand dark:text-blue-300">每日一画</a>
+                <a href="/about/" class="transition-colors hover:text-brand dark:hover:text-blue-300 ">关于我们</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <a href="/#tool-search" class="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-500 transition-colors hover:border-brand hover:text-brand sm:flex dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-300">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="/assets/images/icons.svg#icon-search"/></svg>
+                    <span>搜索工具</span>
+                </a>
+                <button type="button" data-theme-toggle class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-brand hover:text-brand dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-blue-300" aria-label="切换到深色模式">
+                    <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/images/icons.svg#icon-moon"/></svg>
+                </button>
+                <button type="button" id="menu-toggle" class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white md:hidden dark:border-white/10 dark:bg-white/5" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="/assets/images/icons.svg#icon-menu"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden dark:border-white/10 dark:bg-night-raised" aria-label="移动端导航">
+            <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-2 text-sm font-medium">
+                <a href="/#directory" class="rounded-lg px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5">发现工具</a>
+                <a href="/news/" class="rounded-lg px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5">AI 日报</a>
+                <a href="/photo/" class="rounded-lg px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5">每日一画</a>
+                <a href="/about/" class="rounded-lg px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5">关于我们</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="px-4 py-8 sm:px-6"><div class="mx-auto flex min-h-[60vh] max-w-4xl items-center justify-center rounded-[28px] bg-brand p-8 text-center text-white"><div><svg class="mx-auto size-10" fill="none" stroke="currentColor" stroke-width="1.8"><use href="/assets/images/icons.svg#icon-arrow-right"/></svg><h1 class="mt-6 text-3xl font-black">正在前往列表首页</h1><p class="mt-4 text-blue-100">如果没有自动跳转，请使用下面的链接。</p><a href="/photo/" class="mt-8 inline-block rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand">继续访问</a></div></div></main>
+
+    <footer class="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-night-raised">
+        <div class="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-10">
+            <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+                <div>
+                    <a href="/" class="inline-flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-brand text-white"><svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.8"><use href="/assets/images/icons.svg#icon-spark"/></svg></span><span class="text-lg font-black">烙馍网 · AI 工具导航</span></a>
+                    <p class="mt-4 max-w-md text-sm leading-7 text-slate-500 dark:text-slate-400">汇集各类人工智能产品，让你更轻松地了解、选择与使用 AI。</p>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold">继续探索</h2>
+                    <div class="mt-4 grid gap-3 text-sm text-slate-500 dark:text-slate-400">
+                        <a href="/news/" class="hover:text-brand dark:hover:text-blue-300">AI 日报</a>
+                        <a href="/photo/" class="hover:text-brand dark:hover:text-blue-300">每日一画</a>
+                        <a href="/about/" class="hover:text-brand dark:hover:text-blue-300">关于我们</a>
+                        <a href="https://github.com/luomor-ai/nav-ai" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-blue-300">GitHub 开源项目</a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold">联系与说明</h2>
+                    <a href="mailto:ai@luomor.com" class="mt-4 flex items-center gap-2 text-sm text-slate-500 hover:text-brand dark:text-slate-400 dark:hover:text-blue-300"><svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.8"><use href="/assets/images/icons.svg#icon-mail"/></svg>ai@luomor.com</a>
+                    <p class="mt-4 text-xs leading-6 text-slate-400">本站内容源自互联网，如有内容侵犯了你的权益，请联系我们删除相关内容。</p>
+                </div>
+            </div>
+            <div class="mt-10 flex flex-col gap-2 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between dark:border-white/10"><p>© 2022–<span id="current-year">2026</span> 烙馍网</p><p>让工具回到工具，让时间留给创造。</p></div>
+        </div>
+    </footer>
+    <button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 hidden size-11 place-items-center rounded-full bg-ink text-white shadow-xl transition-colors hover:bg-brand dark:bg-brand" aria-label="返回顶部"><svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/images/icons.svg#icon-up"/></svg></button>
+</body>
 </html>

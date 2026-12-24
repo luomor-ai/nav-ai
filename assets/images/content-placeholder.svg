@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
+  <title id="title">图片暂未收录</title>
+  <desc id="description">原页面引用的图片文件不存在</desc>
+  <rect width="800" height="450" rx="24" fill="#f4f6fa"/>
+  <rect x="302" y="137" width="196" height="142" rx="24" fill="#fff" stroke="#d9e0ec" stroke-width="2"/>
+  <circle cx="368" cy="188" r="18" fill="#f2c94c"/>
+  <path d="m322 254 65-62 42 39 29-25 60 48" fill="none" stroke="#3157d5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="330" text-anchor="middle" fill="#64748b" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22">图片暂未收录</text>
+</svg>

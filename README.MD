@@ -40,9 +40,9 @@ nav-ai.luomor.com 是一个开源导航网站，旨在为爱好人工智能的�
 4. AI学习框架：介绍了当前主流的AI学习框架，为用户提供了解、选择、使用框架的便捷途径。
 
 
-## 首页开发
+## 全站开发
 
-首页使用 Tailwind CSS。修改 `index.html` 或 `assets/css/nav-ai-source.css` 后，重新编译样式：
+全站 HTML 页面使用 Tailwind CSS。修改任意页面或 `assets/css/nav-ai-source.css` 后，重新编译样式：
 
 ```bash
 npm install

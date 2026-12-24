@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const root = document.documentElement;
   const searchForm = document.querySelector('#tool-search');
   const searchInput = document.querySelector('#search-input');
   const engineSelect = document.querySelector('#search-engine');
@@ -159,42 +158,6 @@
     });
   });
 
-  function updateThemeButtons() {
-    const dark = root.classList.contains('dark');
-    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-      button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-      button.setAttribute('title', dark ? '切换到浅色模式' : '切换到深色模式');
-      button.querySelector('use')?.setAttribute('href', dark ? '#icon-sun' : '#icon-moon');
-    });
-  }
-
-  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const dark = root.classList.toggle('dark');
-      try {
-        localStorage.setItem('nav-ai-theme', dark ? 'dark' : 'light');
-      } catch (_) {
-        // The preference still applies for this page when storage is unavailable.
-      }
-      updateThemeButtons();
-    });
-  });
-  updateThemeButtons();
-
-  const menuButton = document.querySelector('#menu-toggle');
-  const mobileMenu = document.querySelector('#mobile-menu');
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    mobileMenu.classList.toggle('hidden', !open);
-  });
-  mobileMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      menuButton.setAttribute('aria-expanded', 'false');
-    });
-  });
-
   const randomLink = document.querySelector('#random-link');
   const randomImage = document.querySelector('#random-image');
   const randomName = document.querySelector('#random-name');
@@ -238,12 +201,4 @@
     sections.forEach((section) => observer.observe(section));
   }
 
-  const backToTop = document.querySelector('#back-to-top');
-  window.addEventListener('scroll', () => {
-    backToTop.classList.toggle('hidden', window.scrollY < 700);
-    backToTop.classList.toggle('grid', window.scrollY >= 700);
-  }, { passive: true });
-  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  document.querySelector('#current-year').textContent = new Date().getFullYear();
 })();

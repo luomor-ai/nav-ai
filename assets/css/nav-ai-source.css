@@ -99,6 +99,225 @@
     background: rgba(102, 133, 234, 0.14);
   }
 
+  .article-prose {
+    color: #43506a;
+    font-size: 1rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  .dark .article-prose {
+    color: #cbd5e1;
+  }
+
+  .article-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .article-prose p {
+    margin: 1.25rem 0;
+  }
+
+  .article-prose p:empty,
+  .article-prose div:empty {
+    display: none;
+  }
+
+  .article-prose h1,
+  .article-prose h2,
+  .article-prose h3,
+  .article-prose h4,
+  .article-prose h5,
+  .article-prose h6 {
+    color: #17233b;
+    font-weight: 800;
+    line-height: 1.45;
+    scroll-margin-top: 7rem;
+  }
+
+  .dark .article-prose h1,
+  .dark .article-prose h2,
+  .dark .article-prose h3,
+  .dark .article-prose h4,
+  .dark .article-prose h5,
+  .dark .article-prose h6 {
+    color: #f8fafc;
+  }
+
+  .article-prose h1 {
+    margin: 2.5rem 0 1.25rem;
+    font-size: 2rem;
+  }
+
+  .article-prose h2 {
+    margin: 3rem 0 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .dark .article-prose h2 {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .article-prose h3 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.45rem;
+  }
+
+  .article-prose h4 {
+    margin: 2.25rem 0 1rem;
+    font-size: 1.25rem;
+  }
+
+  .article-prose h5 {
+    margin: 2rem 0 0.85rem;
+    font-size: 1.1rem;
+  }
+
+  .article-prose h6 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .article-prose a {
+    color: #3157d5;
+    text-decoration: underline;
+    text-decoration-color: rgba(49, 87, 213, 0.3);
+    text-underline-offset: 4px;
+  }
+
+  .article-prose a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .dark .article-prose a {
+    color: #a9bcff;
+  }
+
+  .article-prose strong {
+    color: #17233b;
+    font-weight: 700;
+  }
+
+  .dark .article-prose strong {
+    color: #f1f5f9;
+  }
+
+  .article-prose ul,
+  .article-prose ol {
+    margin: 1.25rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .article-prose ul {
+    list-style: disc;
+  }
+
+  .article-prose ol {
+    list-style: decimal;
+  }
+
+  .article-prose li {
+    margin: 0.5rem 0;
+    padding-left: 0.25rem;
+  }
+
+  .article-prose li::marker {
+    color: #3157d5;
+  }
+
+  .article-prose img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    margin: 2rem auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: #ffffff;
+  }
+
+  .dark .article-prose img {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .article-prose blockquote {
+    margin: 1.75rem 0;
+    border-left: 4px solid #3157d5;
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: rgba(49, 87, 213, 0.06);
+    padding: 0.5rem 1.25rem;
+    color: #53617a;
+  }
+
+  .dark .article-prose blockquote {
+    background: rgba(102, 133, 234, 0.08);
+    color: #cbd5e1;
+  }
+
+  .article-prose pre {
+    margin: 1.75rem 0;
+    overflow-x: auto;
+    border-radius: 1rem;
+    background: #111a2e;
+    padding: 1.25rem;
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    tab-size: 4;
+  }
+
+  .article-prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .article-prose :not(pre) > code {
+    border-radius: 0.35rem;
+    background: rgba(49, 87, 213, 0.08);
+    padding: 0.15rem 0.4rem;
+    color: #2445b5;
+    font-size: 0.9em;
+  }
+
+  .dark .article-prose :not(pre) > code {
+    background: rgba(102, 133, 234, 0.12);
+    color: #b9c8ff;
+  }
+
+  .article-prose pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .article-prose hr {
+    margin: 2.5rem 0;
+    border-color: #e2e8f0;
+  }
+
+  .dark .article-prose hr {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .article-prose table {
+    width: 100%;
+    margin: 1.75rem 0;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .article-prose th,
+  .article-prose td {
+    border: 1px solid #e2e8f0;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+  }
+
+  .dark .article-prose th,
+  .dark .article-prose td {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
