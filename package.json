@@ -1,0 +1,15 @@
+{
+  "name": "nav-ai-static",
+  "version": "1.0.0",
+  "private": true,
+  "description": "烙馍网 AI 工具导航静态站点",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/nav-ai-source.css -o ./assets/css/nav-ai.css --minify",
+    "dev:css": "tailwindcss -i ./assets/css/nav-ai-source.css -o ./assets/css/nav-ai.css --watch",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

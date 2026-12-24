@@ -40,6 +40,23 @@ nav-ai.luomor.com 是一个开源导航网站，旨在为爱好人工智能的�
 4. AI学习框架：介绍了当前主流的AI学习框架，为用户提供了解、选择、使用框架的便捷途径。
 
 
+## 首页开发
+
+首页使用 Tailwind CSS。修改 `index.html` 或 `assets/css/nav-ai-source.css` 后，重新编译样式：
+
+```bash
+npm install
+npm run build:css
+```
+
+本地预览：
+
+```bash
+npm run serve
+```
+
+访问 `http://127.0.0.1:8000/`。编译后的 `assets/css/nav-ai.css` 已包含在项目中，部署静态站点时不需要安装 Node.js 依赖。
+
 ## 如何部署
 
 这个网址本身就是一个静态网页，下载这个工程：

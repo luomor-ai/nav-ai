@@ -6,31 +6,44 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `nav-ai` 是一个中文静态导航网站，汇集 AI 工具、教程、新闻和项目。生产站点为 `https://nav-ai.luomor.com`，域名由 `CNAME` 文件配置。
 
-虽然 HTML 中标注的生成器是 Hugo 0.111.3，但当前仓库只包含渲染后的站点，没有 Hugo 模板、内容源文件或配置文件。请直接修改 HTML 和静态资源；当前仓库中没有可用的 Hugo 重新构建命令。
+首页已使用 Tailwind CSS 重构；其余内容页面仍是渲染后的 HTML。旧页面标注的生成器是 Hugo 0.111.3，但仓库没有 Hugo 模板、内容源文件或配置文件，因此没有可用的 Hugo 重新构建命令。
 
 ## 常用命令
+
+首次安装样式构建依赖：
+
+```bash
+npm install
+```
+
+编译首页的 Tailwind CSS，或监听样式变化：
+
+```bash
+npm run build:css
+npm run dev:css
+```
 
 在仓库根目录启动本地服务器：
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+npm run serve
 ```
 
 然后访问 `http://127.0.0.1:8000/`。必须从仓库根目录提供服务，不要通过 `file://` 直接打开 HTML，也不要将站点部署在子路径下，因为许多资源和内部链接使用 `/assets/...`、`/tutorial/...` 等根相对路径。
 
-仓库没有构建、依赖安装、代码检查或测试命令，也没有包管理清单或 CI 配置。修改后请在浏览器中验证相关的桌面端和移动端布局、导航锚点、搜索功能及内部教程链接。部署时只需将这些静态文件发布到静态托管服务；`README.MD` 中描述了通用托管流程。
+仓库没有自动化测试、代码检查或 CI 配置。修改后请在浏览器中验证相关的桌面端和移动端布局、导航锚点、站内筛选、联网搜索及内部教程链接。编译后的 `assets/css/nav-ai.css` 随仓库保存，静态托管时无需运行 npm；`README.MD` 中描述了通用托管流程。
 
 ## 代码架构
 
 ### 首页
 
-`index.html` 是主要的手工编辑页面，包含完整首页，而不是在运行时组装组件：
+`index.html` 是包含全部工具卡片的静态 HTML，不依赖运行时组件框架：
 
-- 侧边栏通过哈希链接指向各分类。每个侧边栏 `href="#..."` 必须与对应分类标题图标的 `id` 一致；内联 JavaScript 负责平滑滚动和关闭移动端侧边栏。
-- 每个分类包含多个重复的 `.url-card` 区块。卡片的目标地址同时出现在 `href` 和 `data-url` 中，描述同时出现在可见文本和 `data-original-title` 中。部分卡片还通过独立的 `.togo` 链接跳转到教程。修改条目时，请同步更新这些字段。
-- 搜索功能通过多组单选框支持多个搜索引擎。`assets/js/content-search.js` 提供百度 JSONP 搜索建议，`assets/js/app-anim.js` 提供主题的搜索和界面交互。`index.html` 末尾的全局 `theme` 对象必须先于 `app-anim.js` 定义。
-- 其他首页内联逻辑包括哈希深链接滚动、基于 Cookie 的明暗模式以及新闻公告轮播。
-- 文件顶部的大段 Google 广告内联代码属于第三方输出。请优先进行局部修改，避免重新格式化整个约 9,000 行的文件。
+- 桌面侧边栏和移动端横向导航通过哈希链接指向分类。每个导航 `href="#..."` 必须与对应 `<section>` 的 `id` 一致。
+- 每个工具使用 `[data-tool-card]` 元素。`data-name`、`data-description`、`data-url` 和小写组合的 `data-search` 供筛选与随机推荐使用；修改卡片内容时需同步更新这些属性。默认只显示每类前 6 个，其余带有 `data-extra-card`。
+- `assets/js/nav-ai.js` 实现站内筛选、多引擎联网搜索、分类展开、滚动高亮、深浅色模式、移动菜单及随机推荐。`/`、`⌘/Ctrl + K` 聚焦搜索，`Escape` 清除当前筛选。
+- 首页使用原生图片懒加载，加载失败时统一回退到 `/assets/images/logos/default.webp`。
+- 深浅色模式通过 `<html>` 上的 `dark` 类和 `localStorage` 保存；Tailwind 的 class 深色变体在源 CSS 中通过 `@custom-variant` 配置。
 
 ### 内容页面
 
@@ -40,12 +53,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ### 静态资源与样式
 
-- `assets/css/custom-style.css` 是较小的站点专用样式表，在主题主样式之后加载；样式覆盖应优先写在这里。
-- `assets/js/content-search.js` 和内联脚本是主要的小型站点专用 JavaScript；`assets/js/app-anim.js` 包含更广泛的主题交互逻辑。
-- `assets/` 中带版本号或已压缩的文件以及 `plugins/` 下的文件属于随项目保存的第三方代码，普通站点修改不应重写这些文件。
-- `assets/images/logos/` 保存工具图标；首页卡片通过 `src`/`data-src` 属性懒加载图片，并在 `onerror` 时回退到 `default.webp`。
-- `images/blog/` 保存文章图片。`scss/style.min.css` 是内容页面引用的已编译 CSS；尽管目录名为 `scss`，仓库中没有 Sass 源文件或编译配置。
+- `assets/css/nav-ai-source.css` 是 Tailwind 入口，包含设计令牌和少量组件样式。修改首页工具类或该文件后运行 `npm run build:css`，生成 `assets/css/nav-ai.css`；不要直接手工编辑生成文件。
+- `assets/js/nav-ai.js` 只用于新首页。旧内容页面继续使用 `assets/js/content-search.js`、`assets/js/app-anim.js` 和内联脚本。
+- `assets/css/custom-style.css` 是旧页面的站点专用覆盖样式，在旧主题主样式之后加载。
+- `assets/` 中带版本号或已压缩的旧文件以及 `plugins/` 下的文件属于随项目保存的第三方代码，普通站点修改不应重写这些文件。
+- `assets/images/logos/` 保存工具图标，`images/blog/` 保存文章图片。
+- `scss/style.min.css` 是旧内容页面引用的已编译 CSS；尽管目录名为 `scss`，仓库中没有 Sass 源文件或编译配置。
 
 ### 外部服务
 
-页面会加载 Google 广告与分析、百度统计与搜索建议、和风天气以及一言等外部服务。这些集成需要网络连接，并可能独立于本地修改发生故障；排查问题时应区分第三方控制台或网络错误与仓库代码引入的回归。
+新首页保留 Google 广告与分析、百度统计；旧内容页面还会使用百度搜索建议、和风天气及一言等服务。这些集成需要网络连接，并可能独立于本地修改发生故障；排查问题时应区分第三方控制台或网络错误与仓库代码引入的回归。

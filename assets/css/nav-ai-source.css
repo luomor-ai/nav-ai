@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #f4f6fa;
+  --color-paper: #ffffff;
+  --color-ink: #17233b;
+  --color-brand: #3157d5;
+  --color-brand-deep: #2445b5;
+  --color-sun: #f2c94c;
+  --color-night: #111a2e;
+  --color-night-raised: #19243b;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --shadow-card: 0 12px 32px rgba(23, 35, 59, 0.06);
+  --shadow-search: 0 18px 50px rgba(17, 31, 82, 0.22);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-synthesis: none;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f2c94c;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #f2c94c;
+    color: #17233b;
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to left, black, transparent 80%);
+  }
+
+  .search-shadow {
+    box-shadow: var(--shadow-search);
+  }
+
+  .tool-card {
+    box-shadow: 0 0 0 rgba(23, 35, 59, 0);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .tool-card:hover,
+  .tool-card:focus-within {
+    border-color: rgba(49, 87, 213, 0.42);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tool-card .card-arrow {
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .tool-card:hover .card-arrow,
+  .tool-card:focus-within .card-arrow {
+    color: #ffffff;
+    background-color: #3157d5;
+  }
+
+  .category-section {
+    scroll-margin-top: 7rem;
+  }
+
+  .category-link[aria-current="true"] {
+    color: #3157d5;
+    background: rgba(49, 87, 213, 0.09);
+  }
+
+  .dark .category-link[aria-current="true"] {
+    color: #b9c8ff;
+    background: rgba(102, 133, 234, 0.14);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
